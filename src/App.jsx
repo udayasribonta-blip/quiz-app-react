@@ -94,7 +94,14 @@ function App() {
     <main className="page">
       <section className="quiz-card">
         <header className="quiz-header">
-          <div className="brand-mark" aria-hidden="true">R</div>
+          <div className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <ellipse cx="24" cy="24" rx="19" ry="7.5" />
+              <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)" />
+              <ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)" />
+              <circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
 
           <div>
             <p className="eyebrow">REACT LEARNING CHALLENGE</p>

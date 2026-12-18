@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  color: #242139;
-  background: #f1effa;
+  color: #e7f7f5;
+  background: #06141e;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,4 +11,4 @@ body { margin: 0; min-width: 320px; min-height: 100vh; }
 #root { min-height: 100vh; }
 button, input { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible { outline: 3px solid #8268e9; outline-offset: 3px; }
+button:focus-visible { outline: 3px solid #ffd37a; outline-offset: 4px; }

@@ -2,6 +2,19 @@ import { useState } from 'react';
 import './App.css';
 import questions from './questions';
 
+const stars = Array.from({ length: 95 }, (_, index) => {
+  const fraction = (seed) => {
+    const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return value - Math.floor(value);
+  };
+  return {
+    left: `${fraction(index + 1) * 100}%`,
+    top: `${fraction(index + 103) * 100}%`,
+    size: index % 9 === 0 ? 4 : index % 3 === 0 ? 2.5 : 1.5,
+    delay: `${-fraction(index + 207) * 7}s`,
+  };
+});
+
 function App() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState(() => questions.map(() => ''));
@@ -92,6 +105,23 @@ function App() {
 
   return (
     <main className="page">
+      <div className="space-background" aria-hidden="true">
+        <div className="star-orbit">
+          {stars.map((star, index) => (
+            <i
+              className={index % 9 === 0 ? 'star star-bright' : 'star'}
+              key={index}
+              style={{
+                left: star.left,
+                top: star.top,
+                width: star.size,
+                height: star.size,
+                animationDelay: star.delay,
+              }}
+            />
+          ))}
+        </div>
+      </div>
       <section className="quiz-card">
         <header className="quiz-header">
           <div className="brand-mark" aria-hidden="true">
@@ -160,7 +190,7 @@ function App() {
             </button>
           </div>
         ) : (
-          <div className="question-panel">
+          <div className="question-panel" key={currentQuestion}>
             <div className="question-meta">
               <span className="question-number">
                 QUESTION {String(currentQuestion + 1).padStart(2, '0')}
